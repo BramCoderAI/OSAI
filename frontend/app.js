@@ -84,7 +84,41 @@ async function sendMessage() {
     }
 
     const data = await response.json();
-    addMessage("assistant", data.message ?? t("noResponse"));
+
+    let text = data.message ?? t("noResponse");
+
+    if (data.data && data.data.results) {
+        const lines = [text];
+
+        for (const item of data.data.results) {
+            const result = item.result || {};
+            let line = `${item.index}. ${item.action_name ?? "unknown"} -> ${result.message ?? "OK"}`;
+
+            if (result.data && Array.isArray(result.data)) {
+                const entries = result.data.map(entry => `   - [${entry.type}] ${entry.name}`);
+                line += `\n${entries.join("\n")}`;
+            }
+
+            if (result.data && typeof result.data.stdout === "string" && result.data.stdout.trim()) {
+                line += `\nstdout:\n${result.data.stdout}`;
+            }
+
+            if (result.data && typeof result.data.stderr === "string" && result.data.stderr.trim()) {
+                line += `\nstderr:\n${result.data.stderr}`;
+            }
+
+            if (result.requires_confirmation) {
+                line += `\nconfirmation requise`;
+            }
+
+            lines.push(line);
+        }
+
+        text = lines.join("\n");
+    }
+
+    addMessage("assistant", text);
+
   } catch (error) {
     addMessage("assistant", `${t("connectionError")}: ${error.message}`);
   }
