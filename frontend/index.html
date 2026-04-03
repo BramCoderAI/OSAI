@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant Local</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 id="appTitle">Assistant Local</h1>
+
+    <div class="topbar">
+      <label for="language" id="languageLabel">Langue :</label>
+      <select id="language">
+        <option value="fr" selected>Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="composer">
+      <textarea id="prompt" placeholder="Écris ton message ici..."></textarea>
+      <button id="sendBtn" type="button">Envoyer</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

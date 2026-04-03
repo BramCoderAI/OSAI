@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10131a;
+  color: #f5f7fb;
+}
+
+.app {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.topbar {
+  margin-bottom: 20px;
+}
+
+.messages {
+  background: #171c26;
+  border: 1px solid #2a3242;
+  border-radius: 10px;
+  min-height: 400px;
+  padding: 15px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.message {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.message.user {
+  background: #22304a;
+}
+
+.message.assistant {
+  background: #1f3a2d;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3242;
+  background: #171c26;
+  color: #f5f7fb;
+}
+
+button {
+  width: 160px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3c7cff;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
